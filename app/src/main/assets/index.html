@@ -1,155 +1,139 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lucky Don’t Smoke</title>
-<meta name="claude:search" content="A frosted-glass quit-smoking tracker with light, dark and auto themes. Track a smoke-free streak, savings and goal, follow a recovery timeline, count cravings and play soft ambient music.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lucky Don’t Smoke</title>
+<meta name="claude:search" content="A frosted-glass quit-smoking app with four pages: progress, an 8-bit story of what smoking does, a 3D cigarette you drag into a bin to beat cravings, and customisation with lofi music and wallpapers.">
 <style>
-:root{--bg:#e9eef8;--fg:#14171f;--mute:#4f5868;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--acc:#08804f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=dark]{--bg:#070a12;--fg:#f2f5fa;--mute:#a8b2c4;--glass:rgba(40,48,68,.45);--edge:rgba(255,255,255,.14);--acc:#5ee6a8;color-scheme:dark}
-*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;transition:background .5s}
-.orb{position:fixed;z-index:-1;width:80vmax;height:80vmax;border-radius:50%;opacity:.5;animation:drift 18s ease-in-out infinite alternate}
-.o1{top:-35vmax;left:-30vmax;background:radial-gradient(#4aa8ff,transparent 68%)}
-.o2{top:20vh;right:-45vmax;background:radial-gradient(#b778ff,transparent 68%);animation-delay:-6s}
-.o3{bottom:-40vmax;left:-20vmax;background:radial-gradient(#3fe0a0,transparent 68%);animation-delay:-12s}
-@keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
-main{max-width:28rem;margin:auto;padding:18px 16px 110px}
-h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:1.05rem;margin:0 0 10px}
-.g,details,nav{background:var(--glass);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 8px 30px rgba(0,0,0,.12)}
-.g,details{padding:18px;margin-top:14px}
-.page{animation:in .45s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}}
-#big{font-size:clamp(3rem,16vw,4.6rem);font-weight:700;letter-spacing:-.04em;color:var(--acc)}
-.mute,label,#sub,#head{color:var(--mute)}
-.stats{display:flex;gap:12px}.stats .g{flex:1}.stats b{display:block;font-size:1.6rem}
-label{display:block;font-size:.88rem;margin-top:10px}
-input,select,button{font:inherit;color:var(--fg);width:100%;padding:12px;border-radius:16px;border:1px solid var(--edge);background:var(--glass)}
-option{color:#000}
-button{cursor:pointer;font-weight:600;margin-top:12px;transition:transform .35s cubic-bezier(.3,2,.4,1)}
-button:active{transform:scale(.93)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-progress{width:100%;height:8px;accent-color:var(--acc)}
-ul{padding-left:18px}
-nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:28rem;margin:auto;display:flex;padding:6px;border-radius:40px}
-nav a{flex:1;text-align:center;padding:12px;border-radius:32px;color:var(--mute);text-decoration:none;font-weight:600;transition:.3s}
-nav a[aria-current]{background:var(--edge);color:var(--acc)}
-.seg{display:flex;gap:6px}.seg button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
-#heart{display:block;margin:auto;width:120px;fill:#ff5470;animation:beat 1s infinite}
-@keyframes beat{15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
-#ecg{width:100%;fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:400;animation:run 3s linear infinite}
-@keyframes run{from{stroke-dashoffset:400}to{stroke-dashoffset:-400}}
-#crave{display:block;width:240px;height:240px;border-radius:50%;margin:22px auto;background:radial-gradient(circle at 35% 25%,#fff9,transparent 45%),linear-gradient(145deg,#ff9a5a,#ff4f87);color:#fff;box-shadow:inset 0 2px 10px #fff9,0 18px 50px #ff5a7a66}
-#crave b{display:block;font-size:4.5rem;line-height:1}
-#timer{font-size:2.6rem;font-weight:700}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-</head>
-<body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+:root{--bg:#e9eef8;--fg:#14171f;--mute:#4f5868;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.8);--acc:#08804f;--a:#4aa8ff;--b:#b778ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#070a12;--fg:#f2f5fa;--mute:#a8b2c4;--glass:rgba(30,38,58,.55);--edge:rgba(255,255,255,.15);--acc:#5ee6a8;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;overflow-x:hidden}
+#wall{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+#wall i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;opacity:.5;background:radial-gradient(var(--a),transparent 68%);top:-30vmax;left:-30vmax;animation:drift 18s ease-in-out infinite alternate}
+#wall i+i{background:radial-gradient(var(--b),transparent 68%);top:auto;left:auto;bottom:-30vmax;right:-35vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(18vw,14vh) scale(1.2)}}
+main{max-width:28rem;margin:auto;padding:16px 16px 110px}h1{font-size:1.6rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
+.g,nav{background:var(--glass);border:1px solid var(--edge);border-radius:26px;backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 8px 30px #0002}
+.g{padding:16px;margin-top:14px}.r{animation:r .4s cubic-bezier(.2,.9,.3,1.1)}.l{animation:l .4s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes r{from{opacity:0;transform:translateX(60%)}}@keyframes l{from{opacity:0;transform:translateX(-60%)}}
+input,select,textarea,button{font:inherit;color:var(--fg);width:100%;padding:11px;margin-top:8px;border-radius:15px;border:1px solid var(--edge);background:var(--glass)}
+option{color:#000}button{font-weight:600;transition:transform .3s cubic-bezier(.3,2,.4,1)}button:active{transform:scale(.93)}
+label{display:block;color:var(--mute);font-size:.9rem;margin-top:10px}#big{font-size:3.6rem;font-weight:700;color:var(--acc)}
+#lines{white-space:pre-line;font-weight:700;font-size:1.1rem}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:28rem;margin:auto;display:flex;padding:5px;border-radius:40px}
+nav a{flex:1;text-align:center;padding:11px 0;border-radius:30px;color:var(--mute);text-decoration:none;font-weight:600;font-size:.85rem}nav a[aria-current]{background:var(--edge);color:var(--acc)}
+canvas{width:100%;image-rendering:pixelated;border-radius:14px;background:#10142a;display:block}
+#ring{display:block;width:200px;margin:auto;fill:none;stroke-width:10}#arc{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:314;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s linear}#ring text{fill:var(--fg);stroke:none;font:700 26px system-ui;text-anchor:middle}
+#stage{height:300px;position:relative;perspective:600px}
+#cig{position:absolute;left:calc(50% - 90px);top:40px;width:180px;height:34px;touch-action:none;cursor:grab;transform-style:preserve-3d}
+#cig div{width:100%;height:100%;animation:spin 3s linear infinite;transform-style:preserve-3d}
+#cig b{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#c9803a 0 30%,#f4f1ea 30% 92%,#777 92% 95%,#ff6a2a 95%);box-shadow:inset 0 -12px 12px #0005,inset 0 6px 6px #fff8;transform:translateZ(14px)}
+#cig b:nth-child(2){transform:rotateX(90deg) translateZ(14px)}#cig b:nth-child(3){transform:rotateX(180deg) translateZ(14px)}#cig b:nth-child(4){transform:rotateX(270deg) translateZ(14px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(20deg)}}
+#bin{position:absolute;bottom:0;left:50%;translate:-50%;font-size:90px;transition:scale .3s}#bin.on{scale:1.35}
+.still *{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="wall"><i></i><i></i></div>
 <main>
-<h1>Lucky Don’t Smoke</h1>
-<div id="v-home" class="page">
-<div class="g"><div id="head">Smoke-free for</div><div id="big">0d 0h</div><div id="sub">Set your quit date below to start.</div></div>
-<div class="stats"><div class="g"><b id="money">0</b>saved</div><div class="g"><b id="avoided">0</b>not smoked</div></div>
-<div class="g"><h2>Your goal</h2><div id="goaltext">Add a goal in your plan.</div><progress id="goalbar" max="1" value="0"></progress></div>
-<div class="g"><div id="quote" aria-live="polite"></div><button id="next">Another quote</button></div>
-<div class="g"><h2>Log a cigarette</h2><label for="trig">What triggered it?</label><select id="trig"><option>Stress</option><option>After a meal</option><option>Tea or coffee</option><option>Friends smoking</option><option>Boredom</option><option>Studying</option><option>Other</option></select><button id="log">Log it</button><p id="note" aria-live="polite"></p><div id="top"></div><ul id="list"></ul><button id="undo">Undo last entry</button></div>
-<details id="setup"><summary>Your plan</summary>
-<label for="date">Quit date and time</label><input id="date" type="datetime-local">
-<label for="per">Cigarettes you smoked per day</label><input id="per" type="number" min="0">
-<label for="price">Price of one pack</label><input id="price" type="number" min="0">
-<label for="size">Cigarettes in a pack</label><input id="size" type="number" min="1" value="20">
-<label for="cur">Currency</label><input id="cur" value="som">
-<label for="reason">Why you’re quitting</label><input id="reason">
-<label for="goal">Goal: smoke-free days</label><input id="goal" type="number" min="1" value="30">
-<button id="save">Save plan</button></details>
-<div class="g"><h2>Appearance and sound</h2><div class="seg" id="themes"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div><button id="music"></button></div>
-</div>
-<div id="v-heart" class="page" hidden>
-<div class="g"><svg id="heart" viewBox="0 0 24 22" aria-label="Beating heart"><path d="M12 21C-6 9 4-4 12 5c8-9 18 4 0 16z"/></svg><svg id="ecg" viewBox="0 0 200 50" aria-hidden="true"><path d="M0 30H40l6-8 6 8h8l6-26 8 42 6-16h20l8-10 8 10h84"/></svg></div>
-<div class="g"><h2>Your recovery</h2><div id="miles"></div><p class="mute">Typical timeline after quitting (WHO), not a reading of your own heart.</p></div>
-</div>
-<div id="v-craving" class="page" hidden>
-<button id="crave"><b id="count">0</b>Tap for a craving</button>
-<p id="wins" aria-live="polite"></p>
-<div class="g"><div id="timer">5:00</div><p>Cravings pass. Breathe in for 4 and out for 6, and drink some water.</p><p id="why"></p></div>
-<button id="minus">Undo last tap</button>
-</div>
+<section id="p0">
+<h1 id="hello">It’s about you</h1>
+<div class="g"><div id="head">Smoke-free for</div><div id="big">0d</div><div id="sub">Set your quit date below.</div><p><b id="money">0</b> saved, <b id="avoided">0</b> not smoked</p></div>
+<div class="g"><h2 id="badge">Day 1 is waiting</h2><div id="next"></div><progress id="bar" style="width:100%" value="0"></progress></div>
+<div class="g" id="quote"></div>
+<div class="g"><h2>Log a cigarette</h2><select id="trig"></select><input id="other" placeholder="Other trigger"><button id="log">Log it</button><div id="list" style="white-space:pre-line"></div><button id="undo">Undo last</button></div>
+<div class="g"><h2>Your plan</h2><label>Quit date<input id="date" type="datetime-local"></label><label>Cigarettes per day<input id="per" type="number"></label><label>Pack price<input id="price" type="number"></label><label>Cigarettes per pack<input id="size" type="number" value="20"></label><label>Currency<select id="cur"></select></label><label>Why you’re quitting<input id="reason"></label><button id="save">Save plan</button></div>
+</section>
+<section id="p1" hidden>
+<h1>Your heart</h1>
+<div class="g"><div id="lines"></div><button id="hide"></button></div>
+<div class="g"><h2>What happens when you smoke</h2><canvas id="px" width="96" height="64"></canvas><p id="cap" aria-live="polite"></p></div>
+<div class="g"><p>Nicotine reaches the brain in about 10 seconds and drives the urge for the next one. Carbon monoxide takes the place of oxygen in your blood. Tar damages the lungs’ cleaning system. Heart rate and blood pressure rise, and blood vessels are injured.</p><p>Quit, and it starts turning around: carbon monoxide is back to normal within about 12 hours, and within a year heart disease risk is about half a smoker’s.</p></div>
+</section>
+<section id="p2" hidden>
+<h1>Craving</h1>
+<div class="g"><p>Drag the cigarette into the bin.</p><div id="stage"><div id="bin">🗑️</div><div id="cig" aria-label="Cigarette"><div><b></b><b></b><b></b><b></b></div></div></div><p id="wins" aria-live="polite"></p><button id="dump">Throw it away</button></div>
+<div class="g"><svg id="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#8884"/><circle id="arc" cx="60" cy="60" r="50"/><text id="timer" x="60" y="69">5:00</text></svg></div>
+<div class="g"><h2>Stop it right now</h2><p>Delay until the ring ends. Breathe in for 4, out for 6. Sip cold water. Walk or stretch. Text someone. Leave the trigger spot.</p><h2>Ways to quit</h2><p>Cold turkey means stopping all at once. Nicotine gum or patches, and medicines from a doctor, improve your chances. Avoid triggers and ask people not to offer you any.</p><h2>Say no with</h2><p>“I don’t smoke.” “My lungs are on a break.” “I’m saving for something better.” “Someone at home is counting on me.”</p></div>
+</section>
+<section id="p3" hidden>
+<h1>Customize</h1>
+<div class="g"><label>Your name<input id="name"></label><label>Theme<select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Wallpaper colours<select id="look"><option value="#4aa8ff,#b778ff">Aurora</option><option value="#ff9a5a,#ff4f87">Sunset</option><option value="#3fe0a0,#2a7fff">Ocean</option></select></label><label>Your own wallpaper<input id="photo" type="file" accept="image/*"></label><button id="nophoto">Remove photo</button></div>
+<div class="g"><label>Music<select id="music"><option value="lofi">Lofi beat</option><option value="rain">Lofi with rain</option><option value="off">Off</option></select></label><label>Volume<input id="vol" type="range" min="0" max="1" step=".05"></label><label>Your own song<input id="song" type="file" accept="audio/*"></label><button id="nosong">Use the built-in beat</button></div>
+<div class="g"><label><input type="checkbox" id="move" style="width:auto"> Moving wallpaper and animations</label><label><input type="checkbox" id="fx" style="width:auto"> Sound effects</label><label><input type="checkbox" id="vib" style="width:auto"> Vibration</label><label>Your own lines<textarea id="mylines" rows="6"></textarea></label></div>
+<div class="g" id="rem"><h2>Daily reminders</h2><label>Morning<input type="time" id="t1" value="08:00"></label><label>Evening<input type="time" id="t2" value="21:00"></label><button id="setrem">Add to Clock app</button></div>
+</section>
 </main>
-<nav><a href="#home">Home</a><a href="#heart">Heart</a><a href="#craving">Craving</a></nav>
+<nav><a href="#you">You</a><a href="#heart">Heart</a><a href="#craving">Craving</a><a href="#custom">Customize</a></nav>
 <script>
-const $=id=>document.getElementById(id),KEY='quit-v1',N=window.Native;
-let s={plan:null,log:[],crav:[],theme:'auto',music:true},end=0,ac,pad;
-try{s=Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Your entries aren’t being saved.'}};
+const $=id=>document.getElementById(id),N=window.Native,KEY='quit-v1';
+let s={plan:null,log:[],crav:[],theme:'auto',name:'',look:'#4aa8ff,#b778ff',photo:'',music:'lofi',vol:.5,move:true,fx:true,vib:true,hide:false,mylines:'bhy papa mummy ka soch ,\nDiya dekhri hai \nAbhi life me kiya hi kya hai \nApno ka soch kudh ka nhi to\nChutiye dosto ko pine de cigarettes '};
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+if(typeof s.music!=='string')s.music=s.music?'lofi':'off';
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const mq=matchMedia('(prefers-color-scheme: dark)');
-function theme(){
-  const dark=s.theme==='dark'||(s.theme==='auto'&&(N?N.isDark():mq.matches));
-  document.documentElement.dataset.theme=dark?'dark':'light';
-  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===s.theme));
-}
-mq.onchange=theme;
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.t;keep();theme()});
-function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}return ac}
-function music(){
-  $('music').textContent=s.music?'Music: on':'Music: off';
-  if(!s.music){if(pad){pad.g.disconnect();pad.o.forEach(o=>o.stop());clearInterval(pad.i);pad=null}return}
-  if(pad||!audio())return;
-  const g=ac.createGain(),f=ac.createBiquadFilter();f.frequency.value=900;g.gain.value=0;g.gain.linearRampToValueAtTime(.05,ac.currentTime+3);f.connect(g).connect(ac.destination);
-  const chords=[[220,277.2,329.6,415.3],[185,220,277.2,329.6],[146.8,220,277.2,370],[164.8,246.9,329.6,415.3]];
-  const o=chords[0].map(n=>{const x=ac.createOscillator();x.type='triangle';x.frequency.value=n;x.connect(f);x.start();return x});
-  let c=0;pad={g,o,i:setInterval(()=>{c=(c+1)%4;o.forEach((x,k)=>x.frequency.setTargetAtTime(chords[c][k],ac.currentTime,1.5))},8000)};
-}
-addEventListener('pointerdown',()=>{if(s.music){audio();music()}},{once:true});
-$('music').onclick=()=>{s.music=!s.music;keep();music()};
-function pause(p){if(ac)p?ac.suspend():ac.resume()}
-document.addEventListener('visibilitychange',()=>pause(document.hidden));
-function snd(notes){if(N){N.sound(notes.length);return}if(!audio())return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}
-const Q=['It is part of the cure to wish to be cured. (Seneca)','A journey of a thousand miles begins with a single step. (Lao Tzu)','Dripping water hollows out stone. (Ovid)','Your next breath can be a clean one.','A craving is a wave. Let it pass under you.','You don’t have to win forever, only right now.','Every cigarette you skip is a vote for yourself.','Smoke fades. Your progress stays.','Lucky is the lung that gets to heal.','A slip is a comma, not a full stop.','Save the money. Spend it on something that lasts.','Your heart notices every smoke-free hour.','Hard today, easier with practice.','Breathe first, decide later.','The habit asks loudly. You can answer quietly: no.','Freedom is not needing a lighter.','Small wins, stacked daily, change a life.','You’ve beaten cravings before. Do it again.','Taste your food again. Smell the rain again.','Be the doctor of your own habit today.','Stress passes without smoke too.','Your future self is cheering for this minute.','Quit for the people who like having you around.','One day at a time is still forward.'];
-let qi=new Date().getDate()%Q.length;
-const quote=()=>{$('quote').textContent=Q[qi]};
-$('next').onclick=()=>{qi=(qi+1)%Q.length;quote()};
-const MILES=[['Heart rate and blood pressure drop',1/72],['Carbon monoxide back to normal',.5],['Circulation and lungs improve',84],['Less coughing and breathlessness',270],['Heart disease risk about halved',365],['Stroke risk like a non-smoker (5–15 years)',1825],['Lung cancer risk about halved',3650],['Heart disease risk like a non-smoker',5475]];
-$('miles').innerHTML=MILES.map(m=>'<label>'+m[0]+' <span></span></label><progress max="1" value="0"></progress>').join('');
-function tick(){
-  const p=s.plan,now=Date.now();
-  if(p){
-    const q=new Date(p.date).getTime(),after=s.log.filter(x=>x.t>=q),from=after.length?after[after.length-1].t:q;
-    const ms=Math.abs(now-from);
-    $('big').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5)%24+'h';
-    $('head').textContent=now<q?'Your quit date is in':'Smoke-free for';
-    $('sub').textContent=Math.floor(ms/6e4)%60+' min'+(p.reason?'. For: '+p.reason:'');
-    const n=Math.max(0,Math.floor(Math.max(0,now-q)/864e5*p.per)-after.length);
-    $('avoided').textContent=n;$('money').textContent=Math.round(n*p.price/(p.size||20))+' '+p.cur;
-    const days=now<q?0:ms/864e5,g=+p.goal||30;
-    $('goaltext').textContent=Math.floor(days)+' of '+g+' smoke-free days';$('goalbar').value=Math.min(1,days/g);
-    const bars=$('miles').querySelectorAll('progress'),tags=$('miles').querySelectorAll('span');
-    MILES.forEach((x,i)=>{const v=Math.min(1,days/x[1]);bars[i].value=v;tags[i].textContent=v===1?'✓':Math.floor(v*100)+'%'});
-  }
-  if(end){const left=Math.max(0,Math.ceil((end-now)/1000));$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left){end=0;snd([523,659,784])}}
-}
-function draw(){
-  $('list').replaceChildren(...s.log.slice(-5).reverse().map(x=>{const li=document.createElement('li');li.textContent=new Date(x.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+', '+x.why;return li}));
-  const c={};s.log.forEach(x=>c[x.why]=(c[x.why]||0)+1);const t=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
-  $('top').textContent=t?'Most common trigger: '+t+' ('+c[t]+')':'Nothing logged yet.';
-  $('undo').hidden=!s.log.length;$('minus').hidden=!s.crav.length;
-  const today=s.crav.filter(x=>new Date(x).toDateString()===new Date().toDateString()).length;
-  $('count').textContent=today;$('wins').textContent='Today: '+today+'. All time: '+s.crav.length+'.';
-  $('why').textContent=s.plan&&s.plan.reason?'Remember why: '+s.plan.reason:'';
-  tick();
-}
-$('crave').onclick=()=>{N?N.buzz(120):navigator.vibrate&&navigator.vibrate(80);snd([660]);s.crav.push(Date.now());end=Date.now()+3e5;keep();draw()};
-$('minus').onclick=()=>{s.crav.pop();end=0;$('timer').textContent='5:00';keep();draw()};
-$('log').onclick=()=>{snd([330,262]);s.log.push({t:Date.now(),why:$('trig').value});$('note').textContent='Logged. A slip isn’t failure. Keep going.';keep();draw()};
-$('undo').onclick=()=>{s.log.pop();$('note').textContent='Removed.';keep();draw()};
-$('save').onclick=()=>{if(!$('date').value){$('date').focus();return}s.plan={};['date','per','price','size','cur','reason','goal'].forEach(k=>s.plan[k]=$(k).value);snd([523,784]);keep();$('setup').open=false;draw();scrollTo(0,0)};
-function route(){const h=location.hash.slice(1),v=['heart','craving'].includes(h)?h:'home';['home','heart','craving'].forEach(n=>$('v-'+n).hidden=n!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+function theme(){const d=s.theme==='dark'||s.theme==='auto'&&(N?N.isDark():mq.matches);document.documentElement.dataset.theme=d?'dark':'light'}mq.onchange=theme;
+function look(){const[a,b]=s.look.split(',');document.documentElement.style.setProperty('--a',a);document.documentElement.style.setProperty('--b',b);$('wall').style.backgroundImage=s.photo?'url('+s.photo+')':'';document.body.classList.toggle('still',!s.move);$('hello').textContent=s.name?'It’s about you, '+s.name:'It’s about you';$('lines').textContent=s.mylines;$('lines').hidden=s.hide;$('hide').textContent=s.hide?'Show my lines':'Hide'}
+// audio
+let ac,out,loop,step=0,song;
+function audio(){if(!ac){ac=new AudioContext();out=ac.createGain();const f=ac.createBiquadFilter();f.frequency.value=2200;out.connect(f).connect(ac.destination)}ac.resume();out.gain.value=s.vol}
+function tone(f,d,v,type='sine',to=out){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(to);o.start(t);o.stop(t+d)}
+function noise(d,v,hz){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0),f=ac.createBiquadFilter(),g=ac.createGain();for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;n.buffer=b;f.type='bandpass';f.frequency.value=hz;g.gain.value=v;n.connect(f).connect(g).connect(out);n.start()}
+const CH=[[175,220,262,330],[165,196,247,294],[147,175,220,262],[131,165,196,247]];
+function beat(){const i=step%8;if(i===0)CH[(step/8|0)%4].forEach(f=>tone(f,3.2,.07,'triangle'));if(i===0||i===5)tone(65,.35,.3);if(i===2||i===6)noise(.12,.08,1800);noise(.04,.025,7000);if(Math.random()<.25)tone(CH[(step/8|0)%4][step%4]*2,.9,.05);if(s.music==='rain')noise(.45,.05,900);step++}
+function play(){clearInterval(loop);loop=0;if(song){song.pause();song.volume=s.vol}if(s.music==='off')return;audio();if(song){song.play().catch(()=>{});return}loop=setInterval(()=>{if(ac.state==='running')beat()},400)}
+function pause(p){if(ac)p?ac.suspend():ac.resume();if(song)p?song.pause():s.music!=='off'&&song.play()}
+addEventListener('pointerdown',play,{once:true});
+function db(mode,val){const r=indexedDB.open('lucky',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{const st=r.result.transaction('f','readwrite').objectStore('f');if(mode==='set')st.put(val,'song');else if(mode==='del')st.delete('song');else st.get('song').onsuccess=e=>e.target.result&&use(e.target.result)}}
+function use(file){if(song)song.pause();song=new Audio(URL.createObjectURL(file));song.loop=true}
+function sfx(f){if(s.fx){audio();tone(f,.25,.3,'sine')}}
+const buzz=ms=>{if(s.vib)N?N.buzz(ms):navigator.vibrate&&navigator.vibrate(ms)};
+// quotes: 12 openings x 10 endings = 120
+const A=['Right now,','Today,','One breath at a time,','Even on a hard day,','Before you light up,','When stress hits,','After this meal,','With every hour,','For the people you love,','Quietly but surely,','Tonight,','Whatever your job,'],B=['you can choose clean air.','your lungs get another chance.','the craving will pass.','your heart thanks you.','one “no” is enough.','your money stays with you.','you are stronger than a habit.','healing keeps going.','your future self is watching.','starting again still counts.'];
+function quote(){const n=Math.floor(Date.now()/3e4)%120;$('quote').textContent=A[n%12]+' '+B[(n*7+(n/12|0))%10]}
+// plan
+['Work or study stress','Breaks and long or night shifts','Tea or coffee','After meals','Alcohol','Friends or colleagues smoking','Boredom or waiting','Anxiety, anger or low mood','Driving or commuting','Just after waking up','Other'].forEach(t=>$('trig').add(new Option(t)));
+(Intl.supportedValuesOf?Intl.supportedValuesOf('currency'):['KGS','INR','USD','EUR','GBP','RUB','KZT','CNY']).forEach(c=>$('cur').add(new Option(c==='KGS'?'KGS (som)':c,c)));$('cur').value='KGS';
+const M=[[1,'First Breath'],[7,'One Week Warrior'],[15,'Craving Crusher'],[21,'Habit Breaker'],[30,'Month of Freedom'],[60,'Steady Lungs'],[90,'Fresh Start Champion']];for(let d=120,i=0;d<=1830;d+=30,i++)M.push([d,['Iron Will','Unshakeable','Lucky Legend'][i%3]]);
+let end=0;
+function tick(){quote();const p=s.plan,now=Date.now();
+if(p){const q=+new Date(p.date),after=s.log.filter(x=>x.t>=q),ms=Math.abs(now-(after.length?after[after.length-1].t:q)),days=now<q?0:ms/864e5,n=Math.max(0,Math.floor(Math.max(0,now-q)/864e5*p.per)-after.length);
+$('head').textContent=now<q?'Your quit date is in':'Smoke-free for';$('big').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5)%24+'h';$('sub').textContent=p.reason||'';$('money').textContent=Math.round(n*p.price/(p.size||20))+' '+(p.cur||'KGS');$('avoided').textContent=n;
+const got=M.filter(m=>m[0]<=days).pop(),nx=M.find(m=>m[0]>days);if(got)$('badge').textContent='🏅 '+got[1];if(nx){$('next').textContent='Next: '+nx[1]+', day '+nx[0];$('bar').value=days/nx[0]}}
+const left=end?Math.max(0,Math.ceil((end-now)/1000)):300;$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('arc').style.strokeDashoffset=314*(1-left/300);if(end&&!left){end=0;sfx(784);buzz(300)}}
+function draw(){$('list').textContent=s.log.slice(-4).reverse().map(x=>new Date(x.t).toLocaleDateString()+': '+x.why).join('\n');$('wins').textContent='Cigarettes dumped: '+s.crav.length;tick()}
+$('log').onclick=()=>{s.log.push({t:Date.now(),why:$('trig').value==='Other'&&$('other').value||$('trig').value});sfx(260);keep();draw()};$('undo').onclick=()=>{s.log.pop();keep();draw()};
+$('save').onclick=()=>{if(!$('date').value)return $('date').focus();s.plan={};['date','per','price','size','cur','reason'].forEach(k=>s.plan[k]=$(k).value);sfx(660);keep();draw();scrollTo(0,0)};
+if(s.plan)for(const k in s.plan){const e=$(k);if(e&&s.plan[k]!=='som')e.value=s.plan[k]}
+// drag to bin
+const cig=$('cig');let st;
+function dump(){s.crav.push(Date.now());end=Date.now()+3e5;buzz(150);sfx(180);keep();draw();cig.style.visibility='hidden';setTimeout(()=>{cig.style.cssText=''},900)}
+cig.onpointerdown=e=>{st=[e.clientX,e.clientY];cig.setPointerCapture(e.pointerId)};
+const over=()=>{const c=cig.getBoundingClientRect(),b=$('bin').getBoundingClientRect();return c.bottom>b.top&&c.left<b.right&&c.right>b.left};
+cig.onpointermove=e=>{if(!st)return;cig.style.transform=`translate(${e.clientX-st[0]}px,${e.clientY-st[1]}px)`;$('bin').classList.toggle('on',over())};
+cig.onpointerup=cig.onpointercancel=()=>{st=0;const hit=over();$('bin').classList.remove('on');if(hit)dump();else cig.style.transform=''};
+$('dump').onclick=dump;
+// 8-bit story
+const x=$('px').getContext('2d'),R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+const CAP=['1. You light up and breathe in smoke.','2. Smoke fills the lungs and tar sticks.','3. Nicotine hits the brain in about 10 seconds.','4. The heart beats faster and vessels tighten.'];
+let f=0;setInterval(()=>{if($('p1').hidden||!s.move&&f)return;f++;const k=(f/30|0)%4,t=f%30;
+R('#10142a',0,0,96,64);R('#f0b890',14,10,18,16);R('#4a2c1a',14,7,18,5);R('#000',27,15,2,2);R('#3b6ea8',10,28,26,36);R('#fff',31,21,12,2);R('#ff6a2a',43,21,2,2);
+for(let i=0;i<5;i++){const u=(t+i*6)%30;R('#aaa',45+u/3+i%2*2,20-u/2,3,3)}
+const lung=k>0?'#6b4a55':'#ff8fa3';R(lung,14,32,8,16);R(lung,24,32,8,16);
+if(k>0)for(let i=0;i<12;i++)R('#1a1a1a',15+(i*7)%16,34+(i*5)%12,2,2);
+if(k===1)for(let i=0;i<6;i++)R('#ccc',30-(t+i*4)%18,23+(t+i*4)%18/2+i,2,2);
+if(k===2){R('#ff6fd8',18,9,10,5);if(t%6<3)R('#ffe14a',21,3,3,5)}
+const h=k===3&&t%6<3?2:0;R('#e0243a',64-h,30-h,8+h,8+h);R('#e0243a',74,30-h,8+h,8+h);R('#e0243a',66-h,36,14+2*h,6);R('#e0243a',70,42,6,4+h);
+$('cap').textContent!==CAP[k]&&($('cap').textContent=CAP[k])},120);
+// pages
+const H=['you','heart','craving','custom'];let cur=0;
+function route(){const i=Math.max(0,H.indexOf(location.hash.slice(1)));H.forEach((h,k)=>{const p=$('p'+k);p.hidden=k!==i;p.className=k===i&&i!==cur?(i>cur?'r':'l'):''});cur=i;document.querySelectorAll('nav a').forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
-if(s.plan)for(const k in s.plan)$(k).value=s.plan[k];else $('setup').open=true;
-theme();route();quote();music();draw();setInterval(tick,1000);
-</script>
-</body>
-</html>
+let sx,sy;addEventListener('touchstart',e=>{sx=e.target.closest('#cig,input,textarea')?null:e.touches[0].clientX;sy=e.touches[0].clientY});
+addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>80&&Math.abs(e.changedTouches[0].clientY-sy)<60){const n=H[cur+(d<0?1:-1)];if(n)location.hash=n}});
+// customise
+['name','theme','look','music','vol','mylines'].forEach(k=>{$(k).value=s[k];$(k).oninput=()=>{s[k]=k==='vol'?+$(k).value:$(k).value;keep();theme();look();if(k==='music')play();if(k==='vol'){if(out)out.gain.value=s.vol;if(song)song.volume=s.vol}}});
+['move','fx','vib'].forEach(k=>{$(k).checked=s[k];$(k).onchange=()=>{s[k]=$(k).checked;keep();look()}});
+$('hide').onclick=()=>{s.hide=!s.hide;keep();look()};
+$('photo').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);s.photo=c.toDataURL('image/jpeg',.8);keep();look()};im.src=URL.createObjectURL(file)};
+$('nophoto').onclick=()=>{s.photo='';keep();look()};
+$('song').onchange=e=>{const file=e.target.files[0];if(file){use(file);db('set',file);play()}};
+$('nosong').onclick=()=>{if(song)song.pause();song=null;db('del');play()};
+$('rem').hidden=!N;$('setrem').onclick=()=>{[['t1','Stay smoke-free today'],['t2','Evening check-in']].forEach(([id,m],i)=>setTimeout(()=>{const[h,n]=$(id).value.split(':');N.alarm(+h,+n,m)},i*1500))};
+db('get');theme();look();route();draw();setInterval(tick,1000);
+</script></body></html>
