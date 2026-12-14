@@ -3,160 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Smoke-free</title>
-<meta name="claude:search" content="A dark quit-smoking tracker with three pages. See your smoke-free streak, savings, goal and history, follow a recovery timeline with a beating heart, and tap a big button to count cravings.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<title>Lucky Don’t Smoke</title>
+<meta name="claude:search" content="A frosted-glass quit-smoking tracker with light, dark and auto themes. Track a smoke-free streak, savings and goal, follow a recovery timeline, count cravings and play soft ambient music.">
 <style>
-:root{color-scheme:dark;--bg:#0f1720;--card:#19242f;--text:#e8eef2;--mute:#93a5b3;--mint:#8fe3c0;--ember:#ffa45c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#e9eef8;--fg:#14171f;--mute:#4f5868;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--acc:#08804f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#070a12;--fg:#f2f5fa;--mute:#a8b2c4;--glass:rgba(40,48,68,.45);--edge:rgba(255,255,255,.14);--acc:#5ee6a8;color-scheme:dark}
 *{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
-main{max-width:28rem;margin:auto;padding:20px}
-h1{font-size:1rem;font-weight:400;color:var(--mute);margin:0}
-h2{font-size:1.1rem;margin:0 0 10px}
-#big{font-size:clamp(3rem,17vw,5rem);font-weight:700;color:var(--mint);line-height:1.05;margin:8px 0 0}
-#sub{color:var(--mute);margin:0 0 20px}
-.stats{display:flex;gap:12px}
-.stats div,section,details{background:var(--card);border-radius:14px;padding:16px}
-.stats div{flex:1}
-.stats b{display:block;font-size:1.5rem}
-section,details{margin-top:14px}
-label{display:block;color:var(--mute);font-size:.9rem;margin-top:8px}
-input,select,button{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid #34465a;background:var(--bg);color:var(--text)}
-button{background:var(--mint);border:0;color:#0f1720;font-weight:700;margin-top:12px;cursor:pointer}
-#crave{background:var(--ember);font-size:1.2rem;padding:16px}
-.plain{background:none;color:var(--mute);border:1px solid #34465a;font-weight:400}
-:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-ul{padding-left:18px;margin:8px 0}
-summary{cursor:pointer;font-weight:700}
-#timer{font-size:2.5rem;color:var(--ember);font-weight:700}
-nav{display:flex;gap:8px;margin-bottom:18px}
-nav a{flex:1;text-align:center;padding:10px;border-radius:10px;color:var(--mute);text-decoration:none;background:var(--card)}
-nav a[aria-current]{background:var(--mint);color:#0f1720;font-weight:700}
-blockquote{margin:14px 0 0;color:var(--ember)}
-progress{width:100%;height:10px;accent-color:var(--mint)}
-#heart{display:block;margin:auto;width:130px;fill:#ff6b7a;animation:beat 1s infinite}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;transition:background .5s}
+.orb{position:fixed;z-index:-1;width:80vmax;height:80vmax;border-radius:50%;opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.o1{top:-35vmax;left:-30vmax;background:radial-gradient(#4aa8ff,transparent 68%)}
+.o2{top:20vh;right:-45vmax;background:radial-gradient(#b778ff,transparent 68%);animation-delay:-6s}
+.o3{bottom:-40vmax;left:-20vmax;background:radial-gradient(#3fe0a0,transparent 68%);animation-delay:-12s}
+@keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
+main{max-width:28rem;margin:auto;padding:18px 16px 110px}
+h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.05rem;margin:0 0 10px}
+.g,details,nav{background:var(--glass);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 8px 30px rgba(0,0,0,.12)}
+.g,details{padding:18px;margin-top:14px}
+.page{animation:in .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+#big{font-size:clamp(3rem,16vw,4.6rem);font-weight:700;letter-spacing:-.04em;color:var(--acc)}
+.mute,label,#sub,#head{color:var(--mute)}
+.stats{display:flex;gap:12px}.stats .g{flex:1}.stats b{display:block;font-size:1.6rem}
+label{display:block;font-size:.88rem;margin-top:10px}
+input,select,button{font:inherit;color:var(--fg);width:100%;padding:12px;border-radius:16px;border:1px solid var(--edge);background:var(--glass)}
+option{color:#000}
+button{cursor:pointer;font-weight:600;margin-top:12px;transition:transform .35s cubic-bezier(.3,2,.4,1)}
+button:active{transform:scale(.93)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+progress{width:100%;height:8px;accent-color:var(--acc)}
+ul{padding-left:18px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:28rem;margin:auto;display:flex;padding:6px;border-radius:40px}
+nav a{flex:1;text-align:center;padding:12px;border-radius:32px;color:var(--mute);text-decoration:none;font-weight:600;transition:.3s}
+nav a[aria-current]{background:var(--edge);color:var(--acc)}
+.seg{display:flex;gap:6px}.seg button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+#heart{display:block;margin:auto;width:120px;fill:#ff5470;animation:beat 1s infinite}
 @keyframes beat{15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
-#ecg{width:100%;fill:none;stroke:var(--mint);stroke-width:2;stroke-dasharray:400;animation:run 3s linear infinite}
+#ecg{width:100%;fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:400;animation:run 3s linear infinite}
 @keyframes run{from{stroke-dashoffset:400}to{stroke-dashoffset:-400}}
-#crave{display:block;width:240px;height:240px;border-radius:50%;margin:20px auto;touch-action:manipulation}
-#crave b{display:block;font-size:4rem;line-height:1}
-#crave:active{transform:scale(.95)}
-@media (prefers-reduced-motion:reduce){#heart,#ecg{animation:none;stroke-dasharray:none}}
+#crave{display:block;width:240px;height:240px;border-radius:50%;margin:22px auto;background:radial-gradient(circle at 35% 25%,#fff9,transparent 45%),linear-gradient(145deg,#ff9a5a,#ff4f87);color:#fff;box-shadow:inset 0 2px 10px #fff9,0 18px 50px #ff5a7a66}
+#crave b{display:block;font-size:4.5rem;line-height:1}
+#timer{font-size:2.6rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <main>
-<nav><a href="#home">Home</a><a href="#heart-health">Heart</a><a href="#craving">Craving</a></nav>
-<div id="v-home">
-<h1 id="head">Smoke-free for</h1>
-<div id="big">0d 0h</div>
-<p id="sub">Set your quit date below to start.</p>
-<div class="stats">
-<div><b id="money">0</b>saved</div>
-<div><b id="avoided">0</b>cigarettes avoided</div>
-</div>
-<section><h2>Your goal</h2><p id="goaltext">Add a goal in your plan.</p><progress id="goalbar" max="1" value="0" aria-label="Goal progress"></progress></section>
-<blockquote id="quote"></blockquote>
-<section>
-<h2>Log a cigarette</h2>
-<label for="trig">What triggered it?</label>
-<select id="trig"><option>Stress</option><option>After a meal</option><option>Tea or coffee</option><option>Friends smoking</option><option>Boredom</option><option>Studying</option><option>Other</option></select>
-<button id="log">Log it</button>
-<p id="note" aria-live="polite"></p>
-<p id="top"></p>
-<ul id="list"></ul>
-<button id="undo" class="plain">Undo last entry</button>
-</section>
-<details id="setup">
-<summary>Your plan</summary>
+<h1>Lucky Don’t Smoke</h1>
+<div id="v-home" class="page">
+<div class="g"><div id="head">Smoke-free for</div><div id="big">0d 0h</div><div id="sub">Set your quit date below to start.</div></div>
+<div class="stats"><div class="g"><b id="money">0</b>saved</div><div class="g"><b id="avoided">0</b>not smoked</div></div>
+<div class="g"><h2>Your goal</h2><div id="goaltext">Add a goal in your plan.</div><progress id="goalbar" max="1" value="0"></progress></div>
+<div class="g"><div id="quote" aria-live="polite"></div><button id="next">Another quote</button></div>
+<div class="g"><h2>Log a cigarette</h2><label for="trig">What triggered it?</label><select id="trig"><option>Stress</option><option>After a meal</option><option>Tea or coffee</option><option>Friends smoking</option><option>Boredom</option><option>Studying</option><option>Other</option></select><button id="log">Log it</button><p id="note" aria-live="polite"></p><div id="top"></div><ul id="list"></ul><button id="undo">Undo last entry</button></div>
+<details id="setup"><summary>Your plan</summary>
 <label for="date">Quit date and time</label><input id="date" type="datetime-local">
-<label for="per">Cigarettes you smoked per day</label><input id="per" type="number" min="0" inputmode="numeric">
-<label for="price">Price of one pack</label><input id="price" type="number" min="0" inputmode="decimal">
-<label for="size">Cigarettes in a pack</label><input id="size" type="number" min="1" value="20" inputmode="numeric">
+<label for="per">Cigarettes you smoked per day</label><input id="per" type="number" min="0">
+<label for="price">Price of one pack</label><input id="price" type="number" min="0">
+<label for="size">Cigarettes in a pack</label><input id="size" type="number" min="1" value="20">
 <label for="cur">Currency</label><input id="cur" value="som">
 <label for="reason">Why you’re quitting</label><input id="reason">
-<label for="goal">Goal: smoke-free days</label><input id="goal" type="number" min="1" value="30" inputmode="numeric">
-<button id="save">Save plan</button>
-</details>
+<label for="goal">Goal: smoke-free days</label><input id="goal" type="number" min="1" value="30">
+<button id="save">Save plan</button></details>
+<div class="g"><h2>Appearance and sound</h2><div class="seg" id="themes"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div><button id="music"></button></div>
 </div>
-<div id="v-heart-health" hidden>
-<svg id="heart" viewBox="0 0 24 22" aria-label="Beating heart"><path d="M12 21C-6 9 4-4 12 5c8-9 18 4 0 16z"/></svg>
-<svg id="ecg" viewBox="0 0 200 50" aria-hidden="true"><path d="M0 30H40l6-8 6 8h8l6-26 8 42 6-16h20l8-10 8 10h84"/></svg>
-<section><h2>Your recovery</h2><div id="miles"></div><p id="disc">Typical timeline after quitting (WHO), counted from your quit date or last logged cigarette. It does not measure your own heart.</p></section>
+<div id="v-heart" class="page" hidden>
+<div class="g"><svg id="heart" viewBox="0 0 24 22" aria-label="Beating heart"><path d="M12 21C-6 9 4-4 12 5c8-9 18 4 0 16z"/></svg><svg id="ecg" viewBox="0 0 200 50" aria-hidden="true"><path d="M0 30H40l6-8 6 8h8l6-26 8 42 6-16h20l8-10 8 10h84"/></svg></div>
+<div class="g"><h2>Your recovery</h2><div id="miles"></div><p class="mute">Typical timeline after quitting (WHO), not a reading of your own heart.</p></div>
 </div>
-<div id="v-craving" hidden>
+<div id="v-craving" class="page" hidden>
 <button id="crave"><b id="count">0</b>Tap for a craving</button>
 <p id="wins" aria-live="polite"></p>
-<section><div id="timer">5:00</div><p>Cravings pass. Wait out the timer, breathe in for 4 and out for 6, and drink some water.</p><p id="why"></p></section>
-<button id="minus" class="plain">Undo last tap</button>
+<div class="g"><div id="timer">5:00</div><p>Cravings pass. Breathe in for 4 and out for 6, and drink some water.</p><p id="why"></p></div>
+<button id="minus">Undo last tap</button>
 </div>
 </main>
+<nav><a href="#home">Home</a><a href="#heart">Heart</a><a href="#craving">Craving</a></nav>
 <script>
-const $=id=>document.getElementById(id), KEY='quit-v1';
-let s={plan:null,log:[],crav:[]}, end=0;
+const $=id=>document.getElementById(id),KEY='quit-v1',N=window.Native;
+let s={plan:null,log:[],crav:[],theme:'auto',music:true},end=0,ac,pad;
+try{s=Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Your entries aren’t being saved.'}};
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function theme(){
+  const dark=s.theme==='dark'||(s.theme==='auto'&&(N?N.isDark():mq.matches));
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===s.theme));
+}
+mq.onchange=theme;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.t;keep();theme()});
+function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}return ac}
+function music(){
+  $('music').textContent=s.music?'Music: on':'Music: off';
+  if(!s.music){if(pad){pad.g.disconnect();pad.o.forEach(o=>o.stop());clearInterval(pad.i);pad=null}return}
+  if(pad||!audio())return;
+  const g=ac.createGain(),f=ac.createBiquadFilter();f.frequency.value=900;g.gain.value=0;g.gain.linearRampToValueAtTime(.05,ac.currentTime+3);f.connect(g).connect(ac.destination);
+  const chords=[[220,277.2,329.6,415.3],[185,220,277.2,329.6],[146.8,220,277.2,370],[164.8,246.9,329.6,415.3]];
+  const o=chords[0].map(n=>{const x=ac.createOscillator();x.type='triangle';x.frequency.value=n;x.connect(f);x.start();return x});
+  let c=0;pad={g,o,i:setInterval(()=>{c=(c+1)%4;o.forEach((x,k)=>x.frequency.setTargetAtTime(chords[c][k],ac.currentTime,1.5))},8000)};
+}
+addEventListener('pointerdown',()=>{if(s.music){audio();music()}},{once:true});
+$('music').onclick=()=>{s.music=!s.music;keep();music()};
+function pause(p){if(ac)p?ac.suspend():ac.resume()}
+document.addEventListener('visibilitychange',()=>pause(document.hidden));
+function snd(notes){if(N){N.sound(notes.length);return}if(!audio())return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}
+const Q=['It is part of the cure to wish to be cured. (Seneca)','A journey of a thousand miles begins with a single step. (Lao Tzu)','Dripping water hollows out stone. (Ovid)','Your next breath can be a clean one.','A craving is a wave. Let it pass under you.','You don’t have to win forever, only right now.','Every cigarette you skip is a vote for yourself.','Smoke fades. Your progress stays.','Lucky is the lung that gets to heal.','A slip is a comma, not a full stop.','Save the money. Spend it on something that lasts.','Your heart notices every smoke-free hour.','Hard today, easier with practice.','Breathe first, decide later.','The habit asks loudly. You can answer quietly: no.','Freedom is not needing a lighter.','Small wins, stacked daily, change a life.','You’ve beaten cravings before. Do it again.','Taste your food again. Smell the rain again.','Be the doctor of your own habit today.','Stress passes without smoke too.','Your future self is cheering for this minute.','Quit for the people who like having you around.','One day at a time is still forward.'];
+let qi=new Date().getDate()%Q.length;
+const quote=()=>{$('quote').textContent=Q[qi]};
+$('next').onclick=()=>{qi=(qi+1)%Q.length;quote()};
 const MILES=[['Heart rate and blood pressure drop',1/72],['Carbon monoxide back to normal',.5],['Circulation and lungs improve',84],['Less coughing and breathlessness',270],['Heart disease risk about halved',365],['Stroke risk like a non-smoker (5–15 years)',1825],['Lung cancer risk about halved',3650],['Heart disease risk like a non-smoker',5475]];
 $('miles').innerHTML=MILES.map(m=>'<label>'+m[0]+' <span></span></label><progress max="1" value="0"></progress>').join('');
-const QUOTES=[['It is part of the cure to wish to be cured.','Seneca'],['A journey of a thousand miles begins with a single step.','Lao Tzu'],['Dripping water hollows out stone.','Ovid']];
-const qd=QUOTES[new Date().getDate()%3];$('quote').textContent='“'+qd[0]+'” '+qd[1];
-try{s=Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='This browser isn’t saving your entries.'}};
-let ac;
-function snd(notes){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
 function tick(){
-  const p=s.plan, now=Date.now();
+  const p=s.plan,now=Date.now();
   if(p){
-    const q=new Date(p.date).getTime(), after=s.log.filter(x=>x.t>=q);
-    const from=after.length?Math.max(q,after[after.length-1].t):q;
-    const ms=Math.abs(now-from), d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
-    $('big').textContent=d+'d '+h+'h';
+    const q=new Date(p.date).getTime(),after=s.log.filter(x=>x.t>=q),from=after.length?after[after.length-1].t:q;
+    const ms=Math.abs(now-from);
+    $('big').textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms/36e5)%24+'h';
     $('head').textContent=now<q?'Your quit date is in':'Smoke-free for';
-    $('sub').textContent=m+' min'+(p.reason?'. For: '+p.reason:'');
+    $('sub').textContent=Math.floor(ms/6e4)%60+' min'+(p.reason?'. For: '+p.reason:'');
     const n=Math.max(0,Math.floor(Math.max(0,now-q)/864e5*p.per)-after.length);
-    $('avoided').textContent=n;
-    $('money').textContent=Math.round(n*p.price/(p.size||20))+' '+p.cur;
-    const days=now<q?0:ms/864e5, g=+p.goal||30;
-    $('goaltext').textContent=Math.floor(days)+' of '+g+' smoke-free days';
-    $('goalbar').value=Math.min(1,days/g);
-    const bars=$('miles').querySelectorAll('progress'), tags=$('miles').querySelectorAll('span');
+    $('avoided').textContent=n;$('money').textContent=Math.round(n*p.price/(p.size||20))+' '+p.cur;
+    const days=now<q?0:ms/864e5,g=+p.goal||30;
+    $('goaltext').textContent=Math.floor(days)+' of '+g+' smoke-free days';$('goalbar').value=Math.min(1,days/g);
+    const bars=$('miles').querySelectorAll('progress'),tags=$('miles').querySelectorAll('span');
     MILES.forEach((x,i)=>{const v=Math.min(1,days/x[1]);bars[i].value=v;tags[i].textContent=v===1?'✓':Math.floor(v*100)+'%'});
   }
-  if(end){
-    const left=Math.max(0,Math.ceil((end-now)/1000));
-    $('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-    if(!left){end=0;snd([523,659,784,1047])}
-  }
+  if(end){const left=Math.max(0,Math.ceil((end-now)/1000));$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left){end=0;snd([523,659,784])}}
 }
 function draw(){
-  $('list').replaceChildren(...s.log.slice(-5).reverse().map(x=>{const li=document.createElement('li');li.textContent=new Date(x.t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+', '+x.why;return li}));
-  const c={};s.log.forEach(x=>c[x.why]=(c[x.why]||0)+1);
-  const t=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+  $('list').replaceChildren(...s.log.slice(-5).reverse().map(x=>{const li=document.createElement('li');li.textContent=new Date(x.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+', '+x.why;return li}));
+  const c={};s.log.forEach(x=>c[x.why]=(c[x.why]||0)+1);const t=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
   $('top').textContent=t?'Most common trigger: '+t+' ('+c[t]+')':'Nothing logged yet.';
-  $('undo').hidden=!s.log.length;
-  const today=s.crav.filter(t=>new Date(t).toDateString()===new Date().toDateString()).length;
-  $('count').textContent=today;
-  $('wins').textContent='Today: '+today+'. All time: '+s.crav.length+'.';
-  $('minus').hidden=!s.crav.length;
+  $('undo').hidden=!s.log.length;$('minus').hidden=!s.crav.length;
+  const today=s.crav.filter(x=>new Date(x).toDateString()===new Date().toDateString()).length;
+  $('count').textContent=today;$('wins').textContent='Today: '+today+'. All time: '+s.crav.length+'.';
   $('why').textContent=s.plan&&s.plan.reason?'Remember why: '+s.plan.reason:'';
   tick();
 }
-$('crave').onclick=()=>{try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}s.crav.push(Date.now());snd([660]);end=Date.now()+3e5;keep();draw()};
+$('crave').onclick=()=>{N?N.buzz(120):navigator.vibrate&&navigator.vibrate(80);snd([660]);s.crav.push(Date.now());end=Date.now()+3e5;keep();draw()};
 $('minus').onclick=()=>{s.crav.pop();end=0;$('timer').textContent='5:00';keep();draw()};
-function route(){
-  const v=['heart-health','craving'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
-  ['home','heart-health','craving'].forEach(n=>$('v-'+n).hidden=n!==v);
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);
-}
-addEventListener('hashchange',route);route();
-$('log').onclick=()=>{snd([330,262]);s.log.push({t:Date.now(),why:$('trig').value});$('note').textContent='Logged. A slip isn’t failure. Your quit attempt carries on.';keep();draw()};
+$('log').onclick=()=>{snd([330,262]);s.log.push({t:Date.now(),why:$('trig').value});$('note').textContent='Logged. A slip isn’t failure. Keep going.';keep();draw()};
 $('undo').onclick=()=>{s.log.pop();$('note').textContent='Removed.';keep();draw()};
-$('save').onclick=()=>{
-  if(!$('date').value){$('date').focus();return}
-  s.plan={date:$('date').value,per:+$('per').value,price:+$('price').value,size:+$('size').value,goal:+$('goal').value,cur:$('cur').value,reason:$('reason').value};
-  snd([523,784]);keep();$('setup').open=false;draw();scrollTo(0,0);
-};
+$('save').onclick=()=>{if(!$('date').value){$('date').focus();return}s.plan={};['date','per','price','size','cur','reason','goal'].forEach(k=>s.plan[k]=$(k).value);snd([523,784]);keep();$('setup').open=false;draw();scrollTo(0,0)};
+function route(){const h=location.hash.slice(1),v=['heart','craving'].includes(h)?h:'home';['home','heart','craving'].forEach(n=>$('v-'+n).hidden=n!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
 if(s.plan)for(const k in s.plan)$(k).value=s.plan[k];else $('setup').open=true;
-draw();setInterval(tick,1000);
+theme();route();quote();music();draw();setInterval(tick,1000);
 </script>
 </body>
 </html>
